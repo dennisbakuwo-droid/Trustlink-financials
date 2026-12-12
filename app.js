@@ -435,6 +435,35 @@
   $("#channelFilter").addEventListener("change", renderTransactions);
   $("#employeeSearch").addEventListener("input", renderEmployees);
   $("#profileButton").addEventListener("click", () => toast("Demo profile · Authentication is not enabled."));
+  let installPrompt = null;
+  const installButton = $("#installApp");
+  window.addEventListener("beforeinstallprompt", (event) => {
+    event.preventDefault();
+    installPrompt = event;
+    installButton.hidden = false;
+  });
+  window.addEventListener("appinstalled", () => {
+    installPrompt = null;
+    installButton.hidden = true;
+    toast("Trustlink Financials installed.");
+  });
+  installButton.addEventListener("click", async () => {
+    if (!installPrompt) {
+      toast("Open Chrome’s menu and choose “Install Trustlink Financials”.");
+      return;
+    }
+    installPrompt.prompt();
+    await installPrompt.userChoice;
+    installPrompt = null;
+    installButton.hidden = true;
+  });
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch((error) => {
+        console.error("Could not register the Trustlink service worker.", error);
+      });
+    });
+  }
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") $("#sidebar").classList.remove("open");
   });

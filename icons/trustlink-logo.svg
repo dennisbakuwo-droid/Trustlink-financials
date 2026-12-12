@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Trustlink Financials">
+  <rect width="512" height="512" rx="112" fill="#07866c"/>
+  <rect x="126" y="126" width="124" height="124" rx="24" fill="#ffffff"/>
+  <rect x="262" y="126" width="124" height="124" rx="24" fill="#ffffff" opacity=".58"/>
+  <rect x="126" y="262" width="124" height="124" rx="24" fill="#ffffff" opacity=".58"/>
+  <rect x="262" y="262" width="124" height="124" rx="24" fill="#ffffff"/>
+</svg>

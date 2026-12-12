@@ -4,8 +4,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f5f7f8" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Trustlink" />
     <title>Trustlink Financials</title>
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2307866c'/%3E%3Cpath d='M8 8h7v7H8zm9 0h7v7h-7zM8 17h7v7H8zm9 0h7v7h-7z' fill='white'/%3E%3C/svg%3E" />
+    <link rel="icon" type="image/svg+xml" href="icons/trustlink-logo.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="icons/icon-180.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
@@ -41,6 +47,7 @@
           <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation">☰</button>
           <div class="breadcrumb"><span>Workspace</span><span class="crumb-slash">/</span><strong id="breadcrumbCurrent">Overview</strong></div>
           <div class="topbar-actions">
+            <button class="install-button" id="installApp" type="button" hidden><span aria-hidden="true">↓</span> Install app</button>
             <label class="branch-switcher"><span class="branch-pin">⌖</span><select id="activeBranch" aria-label="Current branch"></select><span class="select-chevron">⌄</span></label>
             <span class="topbar-divider"></span>
             <button class="icon-button notification-button" aria-label="Notifications">♧<i></i></button>
