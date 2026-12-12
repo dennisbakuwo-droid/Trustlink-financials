@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f7f8" />
+    <title>Trustlink Financials</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2307866c'/%3E%3Cpath d='M8 8h7v7H8zm9 0h7v7h-7zM8 17h7v7H8zm9 0h7v7h-7z' fill='white'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="#" aria-label="Trustlink Financials home">
+          <span class="brand-mark"><span></span><span></span><span></span><span></span></span>
+          <span class="brand-copy"><strong>trustlink</strong><small>FINANCIALS</small></span>
+        </a>
+        <div class="workspace-label">WORKSPACE</div>
+        <nav class="main-nav" aria-label="Main navigation">
+          <button class="nav-link active" data-view="overview"><span class="nav-icon">⌂</span> Overview</button>
+          <button class="nav-link" data-view="transactions"><span class="nav-icon">⇄</span> Transactions</button>
+          <button class="nav-link" data-view="reconciliation"><span class="nav-icon">◷</span> Reconciliation</button>
+          <div class="nav-divider"></div>
+          <div class="workspace-label management-label">MANAGEMENT</div>
+          <button class="nav-link" data-view="branches"><span class="nav-icon">▦</span> Branches</button>
+          <button class="nav-link" data-view="employees"><span class="nav-icon">♙</span> Employees</button>
+          <button class="nav-link" data-view="audit"><span class="nav-icon">≡</span> Audit log</button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="demo-note"><span class="note-icon">i</span><p><strong>Prototype mode</strong><br />Data is saved only in this browser.</p></div>
+          <button class="profile-button" id="profileButton">
+            <span class="avatar avatar-dark">AM</span>
+            <span class="profile-copy"><strong>Alex Morgan</strong><small>Branch Manager</small></span>
+            <span class="profile-dots">···</span>
+          </button>
+        </div>
+      </aside>
+
+      <main class="main-area">
+        <header class="topbar">
+          <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation">☰</button>
+          <div class="breadcrumb"><span>Workspace</span><span class="crumb-slash">/</span><strong id="breadcrumbCurrent">Overview</strong></div>
+          <div class="topbar-actions">
+            <label class="branch-switcher"><span class="branch-pin">⌖</span><select id="activeBranch" aria-label="Current branch"></select><span class="select-chevron">⌄</span></label>
+            <span class="topbar-divider"></span>
+            <button class="icon-button notification-button" aria-label="Notifications">♧<i></i></button>
+            <span class="avatar avatar-top">AM</span>
+          </div>
+        </header>
+
+        <div class="page-content">
+          <section class="view active" id="view-overview">
+            <div class="page-heading heading-with-action">
+              <div><p class="eyebrow"><span id="weekdayLabel"></span>, <span id="todayLabel"></span></p><h1>Good morning, Alex <span class="wave">✦</span></h1><p class="page-subtitle">Here’s what’s happening across your branch today.</p></div>
+              <button class="button button-primary" data-open-transaction><span class="button-plus">＋</span> New transaction</button>
+            </div>
+            <div class="stats-grid">
+              <article class="stat-card"><div class="stat-top"><span class="stat-label">Total deposits</span><span class="stat-icon mint">↓</span></div><div class="stat-value" id="depositTotal">MK 0</div><div class="stat-foot"><span class="stat-period">Today</span><span class="trend up">↗ <span id="depositCount">0</span> transactions</span></div></article>
+              <article class="stat-card"><div class="stat-top"><span class="stat-label">Total withdrawals</span><span class="stat-icon peach">↑</span></div><div class="stat-value" id="withdrawalTotal">MK 0</div><div class="stat-foot"><span class="stat-period">Today</span><span class="trend neutral"><span id="withdrawalCount">0</span> transactions</span></div></article>
+              <article class="stat-card"><div class="stat-top"><span class="stat-label">Net cash flow</span><span class="stat-icon lilac">↗</span></div><div class="stat-value" id="netFlow">MK 0</div><div class="stat-foot"><span class="stat-period">Today</span><span class="trend neutral" id="netHint">Deposits less withdrawals</span></div></article>
+              <article class="stat-card"><div class="stat-top"><span class="stat-label">Reconciliation</span><span class="stat-icon blue">◷</span></div><div class="stat-value stat-status" id="reconciliationStatus">Not started</div><div class="stat-foot"><span class="stat-period">Latest check</span><button class="text-link" data-view-link="reconciliation">View details <span>→</span></button></div></article>
+            </div>
+            <div class="dashboard-grid">
+              <section class="panel activity-panel">
+                <div class="panel-heading"><div><h2>Recent transactions</h2><p>Your latest branch activity</p></div><button class="text-link" data-view-link="transactions">View all <span>→</span></button></div>
+                <div class="table-wrap"><table><thead><tr><th>TRANSACTION</th><th>TYPE</th><th>PAYMENT METHOD</th><th>AMOUNT</th><th>TIME</th></tr></thead><tbody id="recentTransactions"></tbody></table></div>
+                <div class="empty-state hidden" id="recentEmpty"><span class="empty-icon">⇄</span><strong>No transactions yet</strong><p>Record a deposit or withdrawal to see activity here.</p><button class="button button-secondary" data-open-transaction>Record transaction</button></div>
+              </section>
+              <div class="right-column">
+                <section class="panel channel-panel"><div class="panel-heading"><div><h2>Payment channels</h2><p>Today’s transaction volume</p></div><span class="small-muted">TODAY</span></div><div id="channelBreakdown" class="channel-breakdown"></div></section>
+                <section class="panel quick-panel"><div class="panel-heading"><div><h2>Quick actions</h2><p>Common tasks, one click away</p></div></div><button class="quick-action" data-open-transaction><span class="quick-icon quick-green">＋</span><span><strong>Record a transaction</strong><small>Deposit or withdrawal</small></span><span class="quick-arrow">→</span></button><button class="quick-action" data-view-link="reconciliation"><span class="quick-icon quick-blue">◷</span><span><strong>Reconcile balances</strong><small>Compare expected and actual</small></span><span class="quick-arrow">→</span></button><button class="quick-action" data-view-link="employees"><span class="quick-icon quick-violet">♙</span><span><strong>Manage employees</strong><small>View your branch team</small></span><span class="quick-arrow">→</span></button></section>
+              </div>
+            </div>
+            <div class="prototype-disclaimer"><span>ⓘ</span><span><strong>Prototype only.</strong> This app stores data in your browser and does not provide secure authentication or a production financial ledger.</span></div>
+          </section>
+
+          <section class="view" id="view-transactions">
+            <div class="page-heading heading-with-action"><div><p class="eyebrow">BRANCH OPERATIONS</p><h1>Transactions</h1><p class="page-subtitle">Review deposits and withdrawals recorded at your branch.</p></div><button class="button button-primary" data-open-transaction><span class="button-plus">＋</span> New transaction</button></div>
+            <section class="panel list-panel"><div class="list-toolbar"><div class="filter-search"><span>⌕</span><input id="transactionSearch" type="search" placeholder="Search reference, customer or employee" /></div><select id="typeFilter" class="filter-select"><option value="">All types</option><option value="Deposit">Deposits</option><option value="Withdrawal">Withdrawals</option></select><select id="channelFilter" class="filter-select"><option value="">All channels</option><option>TNM Mpamba</option><option>Airtel Money</option><option>Bank</option></select><button class="button button-secondary export-button" id="exportTransactions">↓ Export CSV</button></div><div class="table-wrap"><table><thead><tr><th>REFERENCE / CUSTOMER</th><th>TYPE</th><th>CHANNEL</th><th>EMPLOYEE</th><th>DATE &amp; TIME</th><th class="align-right">AMOUNT</th></tr></thead><tbody id="transactionsTable"></tbody></table></div><div class="empty-state hidden" id="transactionsEmpty"><span class="empty-icon">⌕</span><strong>No matching transactions</strong><p>Try changing your search or filters.</p></div><div class="table-footer"><span id="transactionCountLabel">Showing 0 transactions</span><span>Amounts shown in Malawian Kwacha (MWK)</span></div></section>
+          </section>
+
+          <section class="view" id="view-reconciliation">
+            <div class="page-heading heading-with-action"><div><p class="eyebrow">END-OF-DAY CONTROLS</p><h1>Reconciliation</h1><p class="page-subtitle">Compare expected channel balances with the amounts counted at your branch.</p></div><button class="button button-primary" id="startReconciliation"><span class="button-plus">＋</span> Start reconciliation</button></div>
+            <div class="recon-summary-grid"><article class="recon-summary"><span class="summary-label">Expected total</span><strong id="expectedTotal">MK 0</strong><small>Calculated from opening balance and activity</small></article><article class="recon-summary"><span class="summary-label">Last reconciled</span><strong id="lastReconciled">Not yet reconciled</strong><small id="lastReconciledSub">Complete a count to see the last check</small></article><article class="recon-summary"><span class="summary-label">Current variance</span><strong id="varianceTotal">—</strong><small id="varianceExplanation">No reconciliation recorded</small></article></div>
+            <section class="panel recon-panel"><div class="panel-heading"><div><h2>Channel balances</h2><p>Expected balances based on recorded transactions</p></div><span class="branch-tag" id="reconBranchTag"></span></div><div class="table-wrap"><table><thead><tr><th>CHANNEL</th><th>OPENING BALANCE</th><th>DEPOSITS</th><th>WITHDRAWALS</th><th class="align-right">EXPECTED BALANCE</th></tr></thead><tbody id="reconTable"></tbody></table></div><div class="recon-note"><span>ⓘ</span>Expected balance = opening balance + deposits − withdrawals. Record a reconciliation to enter the counted balances.</div></section>
+            <section class="panel history-panel"><div class="panel-heading"><div><h2>Reconciliation history</h2><p>Previous balance checks for this branch</p></div></div><div class="table-wrap"><table><thead><tr><th>DATE &amp; TIME</th><th>COMPLETED BY</th><th>CHANNELS CHECKED</th><th>STATUS</th><th class="align-right">NET VARIANCE</th></tr></thead><tbody id="reconciliationHistory"></tbody></table></div><div class="empty-state compact-empty" id="reconHistoryEmpty"><strong>No reconciliation history</strong><p>Your completed checks will appear here.</p></div></section>
+          </section>
+
+          <section class="view" id="view-branches">
+            <div class="page-heading heading-with-action"><div><p class="eyebrow">ORGANIZATION</p><h1>Branches</h1><p class="page-subtitle">Manage branch locations and their opening balances.</p></div><button class="button button-primary" id="addBranch"><span class="button-plus">＋</span> Add branch</button></div>
+            <div class="management-grid" id="branchesGrid"></div>
+          </section>
+
+          <section class="view" id="view-employees">
+            <div class="page-heading heading-with-action"><div><p class="eyebrow">ORGANIZATION</p><h1>Employees</h1><p class="page-subtitle">Manage the people who record activity at each branch.</p></div><button class="button button-primary" id="addEmployee"><span class="button-plus">＋</span> Add employee</button></div>
+            <section class="panel list-panel"><div class="list-toolbar"><div class="filter-search"><span>⌕</span><input id="employeeSearch" type="search" placeholder="Search employees" /></div><span class="employee-total" id="employeeTotal"></span></div><div class="table-wrap"><table><thead><tr><th>EMPLOYEE</th><th>ROLE</th><th>BRANCH</th><th>STATUS</th><th></th></tr></thead><tbody id="employeesTable"></tbody></table></div><div class="empty-state hidden" id="employeesEmpty"><strong>No employees found</strong><p>Add an employee or adjust your search.</p></div></section>
+          </section>
+
+          <section class="view" id="view-audit">
+            <div class="page-heading"><div><p class="eyebrow">ACCOUNTABILITY</p><h1>Audit log</h1><p class="page-subtitle">A chronological record of changes made in this browser.</p></div></div>
+            <section class="panel list-panel"><div class="panel-heading audit-heading"><div><h2>Activity history</h2><p id="auditCount">0 recorded events</p></div><span class="small-muted">NEWEST FIRST</span></div><div class="audit-list" id="auditList"></div><div class="empty-state compact-empty" id="auditEmpty"><span class="empty-icon">≡</span><strong>No activity recorded</strong><p>Transactions and management changes will appear here.</p></div></section>
+            <div class="prototype-disclaimer"><span>ⓘ</span><span>Audit entries are stored in localStorage and can be altered or cleared by anyone with access to this browser.</span></div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <dialog class="app-dialog" id="transactionDialog">
+      <form id="transactionForm" novalidate>
+        <div class="dialog-heading"><div><span class="dialog-kicker">BRANCH ACTIVITY</span><h2>New transaction</h2><p>Record a deposit or withdrawal for this branch.</p></div><button type="button" class="dialog-close" data-close-dialog aria-label="Close">×</button></div>
+        <div class="form-grid"><label class="form-field"><span>Transaction type <b>*</b></span><select name="type" required><option>Deposit</option><option>Withdrawal</option></select></label><label class="form-field"><span>Payment channel <b>*</b></span><select name="channel" required><option>TNM Mpamba</option><option>Airtel Money</option><option>Bank</option></select></label><label class="form-field"><span>Amount (MWK) <b>*</b></span><input name="amount" type="number" min="1" step="1" placeholder="e.g. 25000" required /></label><label class="form-field"><span>Employee <b>*</b></span><select name="employee" required></select></label><label class="form-field"><span>Customer / account name</span><input name="customer" maxlength="80" placeholder="e.g. Grace Banda" /></label><label class="form-field"><span>Reference number</span><input name="reference" maxlength="40" placeholder="Auto-generated if blank" /></label><label class="form-field full-field"><span>Date and time <b>*</b></span><input name="datetime" type="datetime-local" required /></label></div>
+        <p class="form-error" id="transactionError" role="alert"></p><div class="dialog-actions"><button type="button" class="button button-secondary" data-close-dialog>Cancel</button><button type="submit" class="button button-primary">Save transaction</button></div>
+      </form>
+    </dialog>
+
+    <dialog class="app-dialog small-dialog" id="reconciliationDialog">
+      <form id="reconciliationForm" novalidate>
+        <div class="dialog-heading"><div><span class="dialog-kicker">END-OF-DAY CHECK</span><h2>Count channel balances</h2><p>Enter the actual balance you counted for each channel.</p></div><button type="button" class="dialog-close" data-close-dialog aria-label="Close">×</button></div>
+        <div id="reconciliationFields" class="reconciliation-fields"></div><p class="form-error" id="reconciliationError" role="alert"></p><div class="dialog-actions"><button type="button" class="button button-secondary" data-close-dialog>Cancel</button><button type="submit" class="button button-primary">Save reconciliation</button></div>
+      </form>
+    </dialog>
+
+    <dialog class="app-dialog small-dialog" id="managementDialog">
+      <form id="managementForm" novalidate>
+        <div class="dialog-heading"><div><span class="dialog-kicker" id="managementKicker">ORGANIZATION</span><h2 id="managementTitle">Add branch</h2><p id="managementDescription">Add a location to your workspace.</p></div><button type="button" class="dialog-close" data-close-dialog aria-label="Close">×</button></div>
+        <div id="managementFields" class="management-fields"></div><p class="form-error" id="managementError" role="alert"></p><div class="dialog-actions"><button type="button" class="button button-secondary" data-close-dialog>Cancel</button><button type="submit" class="button button-primary" id="managementSubmit">Save</button></div>
+      </form>
+    </dialog>
+    <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
